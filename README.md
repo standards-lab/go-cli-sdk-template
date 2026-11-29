@@ -74,8 +74,8 @@ repository. Its repository-level principles enhance the standard's:
 The root above it maintains the template: `context/` records its design and session state, this
 README documents it, `CHANGELOG.md` sources the `template/v*` release notes, the CI workflow
 runs the checks inside `template/`, and the release workflow creates a GitHub release for each
-`template/v*` tag. The template's `.gitignore`, CI workflow, and
-`.claude/settings.json` are separate copies of the root ones.
+`template/v*` tag. The template's `.gitignore`, CI workflow, and `.claude/settings.json` are
+separate copies of the root ones.
 
 A file added under `template/` keeps to generation's three constraints: it sits inside the
 subtree, survives the `gonew` path rewrite, and leaves the starter README's identity steps
@@ -91,14 +91,14 @@ mise run integration
 ```
 
 `template/mise.toml` pins marathon's tools and carries the person's tasks: `check` (the one
-read-only check CI runs, `bash scripts/check.sh`, whose steps sit under `template/scripts/check/`
-and which ends with lint-context and lint-references in `template/` and at the repository root),
-`integration` (the integration tier), `currency` (what trails its latest), `upgrade`, `build`
-(into the git-ignored `bin/`), and the plain-command wrappers. `template/mise.agent.toml` is the
-`agent` profile, loaded where `MISE_ENV=agent` is set, as both `.claude/settings.json` files set
-it: it adds `test`, `vet`, and `lint`, each one step of the check. Every task is inline, so a
-generated copy runs them without the executable bits `gonew` drops. `template/README.md` lists
-them.
+read-only check CI runs, `bash scripts/check.sh`, which runs the step scripts under
+`template/scripts/check/`, then lint-context and lint-references in `template/` and at the
+repository root), `integration` (the integration tier), `currency` (what trails its latest),
+`upgrade`, `build` (into the git-ignored `bin/`), and the plain-command wrappers.
+`template/mise.agent.toml`, the `agent` profile, adds `test`, `vet`, and `lint`, each one step of
+the check; mise loads it where `MISE_ENV=agent` is set, and both `.claude/settings.json` files
+set it. Every task is inline, so a generated copy runs them without the executable bits `gonew`
+drops. `template/README.md` lists them.
 
 ## License
 
