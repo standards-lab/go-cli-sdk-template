@@ -12,6 +12,17 @@ generated CLI starts its own changelog; this one records the template's.
 - The module requires `github.com/standards-lab/go-core` v0.14.0.
 - CI's workflow runs `jdx/mise-action` v5.4.0.
 - `mise.toml` pins marathon 0.25.0.
+- Each package's unit tests move to its `test/` directory: `internal/app/test/` and
+  `internal/apptest/test/`.
+- A person's tasks are `check`, `currency`, `upgrade`, `build`, `integration`, `fmt`, and `tidy`,
+  every one inline, so a generated copy runs them without executable bits. `check` runs
+  `scripts/check.sh` and the step scripts under `scripts/check/`, and `upgrade` runs
+  `scripts/upgrade.sh`, both through `bash`.
+- `build` writes the CLI's commands to the git-ignored `bin/`.
+- The `agent` profile, `mise.agent.toml`, loaded where `MISE_ENV=agent` is set, holds the agent
+  tasks `test`, `vet`, and `lint`, each one step of the check.
+- `.claude/settings.json` sets `MISE_ENV=agent`, and `.gitignore` lists `.agent/state/` and
+  `mise.local.toml`.
 
 ## [v0.3.1] - 2026-11-21
 

@@ -65,15 +65,17 @@ repository. Its repository-level principles enhance the standard's:
 - `internal/app`: the composition root, one file per layer (`infrastructure.go`, `domain.go`)
   beside `app.go` and the `version` command;
 - `internal/apptest`: the fixtures internal/app's tests share;
+- `internal/app/test`, `internal/apptest/test`: each package's unit tests;
 - `integration`: the harness that runs the built binary, and the suite under the
   `integration` build tag;
-- `mise.toml`, `scripts/`, `.github/workflows/`: the tasks, the currency report, and CI.
+- `mise.toml`, `mise.agent.toml`, `scripts/`, `.github/workflows/`: the person's tasks, the
+  agent profile's tasks, the check's step scripts, the currency report and the upgrade, and CI.
 
 The root above it maintains the template: `context/` records its design and session state, this
 README documents it, `CHANGELOG.md` sources the `template/v*` release notes, the CI workflow
 runs the checks inside `template/`, and the release workflow creates a GitHub release for each
-`template/v*` tag. The template's `.gitignore` and CI workflow are separate copies of the root
-ones.
+`template/v*` tag. The template's `.gitignore`, CI workflow, and
+`.claude/settings.json` are separate copies of the root ones.
 
 A file added under `template/` keeps to generation's three constraints: it sits inside the
 subtree, survives the `gonew` path rewrite, and leaves the starter README's identity steps
@@ -88,10 +90,15 @@ mise run check
 mise run integration
 ```
 
-`template/mise.toml` pins marathon's tools and carries the tasks: `check` (the one read-only
-check CI runs, ending with lint-context and lint-references in `template/` and at the repository
-root), `integration` (the integration tier), `currency` (what trails its latest), `upgrade`, and
-the plain-command wrappers; `template/README.md` lists them.
+`template/mise.toml` pins marathon's tools and carries the person's tasks: `check` (the one
+read-only check CI runs, `bash scripts/check.sh`, whose steps sit under `template/scripts/check/`
+and which ends with lint-context and lint-references in `template/` and at the repository root),
+`integration` (the integration tier), `currency` (what trails its latest), `upgrade`, `build`
+(into the git-ignored `bin/`), and the plain-command wrappers. `template/mise.agent.toml` is the
+`agent` profile, loaded where `MISE_ENV=agent` is set, as both `.claude/settings.json` files set
+it: it adds `test`, `vet`, and `lint`, each one step of the check. Every task is inline, so a
+generated copy runs them without the executable bits `gonew` drops. `template/README.md` lists
+them.
 
 ## License
 
