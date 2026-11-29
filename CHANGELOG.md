@@ -7,6 +7,12 @@ generated CLI starts its own changelog; this one records the template's.
 
 ## [Unreleased]
 
+### Changed
+
+- The module requires `github.com/standards-lab/go-core` v0.14.0.
+- CI's workflow runs `jdx/mise-action` v5.4.0.
+- `mise.toml` pins marathon 0.25.0.
+
 ## [v0.3.1] - 2026-11-21
 
 A generated CLI inherits the organization's development harness: its check runs marathon's
