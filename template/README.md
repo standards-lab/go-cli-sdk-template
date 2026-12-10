@@ -35,7 +35,7 @@ validates them before it runs.
 
 Each task runs the command in its row. The plain commands work without mise. The scripts
 behind `check`, `currency`, and `upgrade` read the module list (`GO_MODULES`), the held pins
-(`HOLDS`, one `<name> <pinned>: <reason>` line each, empty by default), and the project root
+(`HOLDS`, one `<item> <pin>: <reason>` line each, empty by default), and the project root
 (`MISE_PROJECT_ROOT`) that mise sets, so run those tasks through mise:
 
 | Task | Command | What it does |

@@ -16,27 +16,31 @@ workflows' action pins as well. The module depends on
 go-cli-sdk v0.5.0's break is go-core's `EventKind.Raise` taking a trailing
 `event.RaiseOptions`, which v0.4.0 already met.
 
-### Migrating from v0.4.0
-
-- Copy `scripts/currency.sh` over the old one and delete `scripts/upgrade.sh`, which it replaces.
-- In `mise.toml`, `currency` runs `bash scripts/currency.sh report` and `upgrade` runs
-  `bash scripts/currency.sh upgrade`; the script takes the mode as its one argument and exits 2
-  without it.
-- Add `HOLDS` to `mise.toml`'s `[env]`, a multi-line string with one `<name> <pinned>: <reason>`
-  line per held pin, empty (`HOLDS = '''` and `'''` on the next line) when nothing is held.
-  `currency` reports a held pin with its reason without failing, and `upgrade` leaves it.
-
 ### Changed
 
 - `currency` reports, and `upgrade` moves, the mise tools, each module's go directive, toolchain
   line, and direct and tool requirements, and the action pins of the project's workflows and,
   when the project is nested in a git repository, its top level's; `upgrade` now moves the
   action pins too.
-- `scripts/upgrade.sh` is removed.
 - The go-core pin moves to v0.15.0 (from v0.14.0) and the go-cli-sdk pin to v0.5.0 (from
   v0.4.0); nothing in the template changes.
 - CI's workflow runs `jdx/mise-action` v5.6.0 (from v5.4.0).
-- `mise.toml` pins marathon 0.27.0 (from 0.25.0), Go 1.27.5, and golangci-lint 2.16.0.
+- `mise.toml` pins marathon 0.27.0 (from 0.25.0), Go 1.27.5 (from 1.27.4), and golangci-lint
+  2.16.0 (from 2.15.0).
+
+### Removed
+
+- `scripts/upgrade.sh`, which `scripts/currency.sh upgrade` replaces.
+
+### Migrating from v0.4.0
+
+- Copy `scripts/currency.sh` over the old one and delete `scripts/upgrade.sh`, which it replaces.
+- In `mise.toml`, `currency` runs `bash scripts/currency.sh report` and `upgrade` runs
+  `bash scripts/currency.sh upgrade`; the script takes the mode as its one argument and exits 2
+  without it.
+- Add `HOLDS` to `mise.toml`'s `[env]`, a multi-line string with one `<item> <pin>: <reason>`
+  line per held pin, empty (`HOLDS = '''` and `'''` on the next line) when nothing is held.
+  `currency` reports a held pin with its reason without failing, and `upgrade` leaves it.
 
 ## [v0.4.0] - 2026-11-28
 
