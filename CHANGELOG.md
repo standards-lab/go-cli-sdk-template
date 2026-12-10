@@ -13,8 +13,8 @@ A generated CLI's `currency` and `upgrade` tasks run one script, `scripts/curren
 organization's shared currency script, which holds a pin the `HOLDS` list names and moves the
 workflows' action pins as well. The module depends on
 `github.com/standards-lab/go-core v0.15.0` and `github.com/standards-lab/go-cli-sdk v0.5.0`.
-go-cli-sdk v0.5.0's break is go-core's `EventKind.Raise` taking a trailing
-`event.RaiseOptions`, which v0.4.0 already met.
+go-cli-sdk v0.5.0's one break is go-core's `EventKind.Raise` taking a trailing
+`event.RaiseOptions`, which a project that took the template's v0.4.0 already meets.
 
 ### Changed
 
@@ -35,9 +35,9 @@ go-cli-sdk v0.5.0's break is go-core's `EventKind.Raise` taking a trailing
 ### Migrating from v0.4.0
 
 - Copy `scripts/currency.sh` over the old one and delete `scripts/upgrade.sh`, which it replaces.
-- In `mise.toml`, `currency` runs `bash scripts/currency.sh report` and `upgrade` runs
-  `bash scripts/currency.sh upgrade`; the script takes the mode as its one argument and exits 2
-  without it.
+- Point `mise.toml`'s `currency` task at `bash scripts/currency.sh report` and its `upgrade`
+  task at `bash scripts/currency.sh upgrade`; the script takes the mode as its one argument and
+  exits 2 without it.
 - Add `HOLDS` to `mise.toml`'s `[env]`, a multi-line string with one `<item> <pin>: <reason>`
   line per held pin, empty (`HOLDS = '''` and `'''` on the next line) when nothing is held.
   `currency` reports a held pin with its reason without failing, and `upgrade` leaves it.
