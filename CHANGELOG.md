@@ -7,6 +7,37 @@ generated CLI starts its own changelog; this one records the template's.
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-10
+
+A generated CLI's `currency` and `upgrade` tasks run one script, `scripts/currency.sh`, the
+organization's shared currency script, which holds a pin the `HOLDS` list names and moves the
+workflows' action pins as well. The module depends on
+`github.com/standards-lab/go-core v0.15.0` and `github.com/standards-lab/go-cli-sdk v0.5.0`.
+go-cli-sdk v0.5.0's break is go-core's `EventKind.Raise` taking a trailing
+`event.RaiseOptions`, which v0.4.0 already met.
+
+### Migrating from v0.4.0
+
+- Copy `scripts/currency.sh` over the old one and delete `scripts/upgrade.sh`, which it replaces.
+- In `mise.toml`, `currency` runs `bash scripts/currency.sh report` and `upgrade` runs
+  `bash scripts/currency.sh upgrade`; the script takes the mode as its one argument and exits 2
+  without it.
+- Add `HOLDS` to `mise.toml`'s `[env]`, a multi-line string with one `<name> <pinned>: <reason>`
+  line per held pin, empty (`HOLDS = '''` and `'''` on the next line) when nothing is held.
+  `currency` reports a held pin with its reason without failing, and `upgrade` leaves it.
+
+### Changed
+
+- `currency` reports, and `upgrade` moves, the mise tools, each module's go directive, toolchain
+  line, and direct and tool requirements, and the action pins of the project's workflows and,
+  when the project is nested in a git repository, its top level's; `upgrade` now moves the
+  action pins too.
+- `scripts/upgrade.sh` is removed.
+- The go-core pin moves to v0.15.0 (from v0.14.0) and the go-cli-sdk pin to v0.5.0 (from
+  v0.4.0); nothing in the template changes.
+- CI's workflow runs `jdx/mise-action` v5.6.0 (from v5.4.0).
+- `mise.toml` pins marathon 0.27.0 (from 0.25.0), Go 1.27.5, and golangci-lint 2.16.0.
+
 ## [v0.4.0] - 2026-11-28
 
 A generated CLI takes the organization's layout, in which what a person reads stays apart from
@@ -149,7 +180,8 @@ The first release. A generated CLI starts as a minimal runnable command-line pro
   wrappers), the CI workflow, and the starter README with the identity steps and the scenario
   opt-in.
 
-[Unreleased]: https://github.com/standards-lab/go-cli-sdk-template/compare/template/v0.4.0...HEAD
+[Unreleased]: https://github.com/standards-lab/go-cli-sdk-template/compare/template/v0.5.0...HEAD
+[v0.5.0]: https://github.com/standards-lab/go-cli-sdk-template/compare/template/v0.4.0...template/v0.5.0
 [v0.4.0]: https://github.com/standards-lab/go-cli-sdk-template/compare/template/v0.3.1...template/v0.4.0
 [v0.3.1]: https://github.com/standards-lab/go-cli-sdk-template/compare/template/v0.3.0...template/v0.3.1
 [v0.3.0]: https://github.com/standards-lab/go-cli-sdk-template/compare/template/v0.2.0...template/v0.3.0

@@ -93,8 +93,11 @@ mise run integration
 `template/mise.toml` pins marathon's tools and carries the person's tasks: `check` (the one
 read-only check CI runs, `bash scripts/check.sh`, which runs the step scripts under
 `template/scripts/check/`, then lint-context and lint-references in `template/` and at the
-repository root), `integration` (the integration tier), `currency` (what trails its latest),
-`upgrade`, `build` (into the git-ignored `bin/`), and the plain-command wrappers.
+repository root), `integration` (the integration tier), `currency` (`bash scripts/currency.sh
+report`: what trails its latest, a pin the `HOLDS` list names reported as held), `upgrade`
+(`bash scripts/currency.sh upgrade`: moves every trailing pin but a held one, the action pins of
+both `template/.github/` and the root's `.github/` included), `build` (into the git-ignored
+`bin/`), and the plain-command wrappers.
 `template/mise.agent.toml`, the `agent` profile, adds `test`, `vet`, and `lint`, each one step of
 the check; mise loads it where `MISE_ENV=agent` is set, and both `.claude/settings.json` files
 set it. Every task is inline, so a generated copy runs them without the executable bits `gonew`
